@@ -1,0 +1,14 @@
+sources:
+  - name: tpch
+    database: SNOWFLAKE_SAMPLE_DATA
+    schema: TPCH_SF1
+    tables:
+      - name: customer
+      - name: orders
+      - name: nation
+
+  - name: raw
+    database: LEARN_DB
+    schema: RAW
+    tables:
+      - name: customers

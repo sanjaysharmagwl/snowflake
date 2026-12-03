@@ -1,0 +1,5 @@
+snowflake-snowpark-python[pandas]==1.58.0
+snowflake-connector-python==4.8.1
+dbt-core==1.12.7
+dbt-snowflake==1.12.5
+python-dotenv==1.2.4

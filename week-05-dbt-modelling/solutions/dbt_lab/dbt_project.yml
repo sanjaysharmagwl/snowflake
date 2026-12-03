@@ -1,0 +1,15 @@
+name: dbt_lab
+version: "1.0.0"
+profile: dbt_lab
+
+model-paths: ["models"]
+snapshot-paths: ["snapshots"]
+
+models:
+  dbt_lab:
+    staging:
+      +materialized: view
+      +schema: staging
+    marts:
+      +materialized: table
+      +schema: marts
