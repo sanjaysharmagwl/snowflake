@@ -1,8 +1,22 @@
+---
+title: Week 4 concepts - Snowpark and where Python actually runs
+status: final
+audience: learner reading before the Week 4 lab
+decision_needed: no
+tl;dr: A Snowpark DataFrame is a lazy query recipe, not data - nothing runs until an action. Snowpark compiles to SQL, so warehouse performance rules still apply. Bring code to the data: UDFs and procedures run inside Snowflake with Snowflake's Python, not your venv's. Use a session from a named connection; never hard-code credentials.
+date: 2026-12-15
+related: ../ROADMAP.md#week-4-snowpark-and-python, ../PROGRESS.md#week-4-snowpark-and-python
+---
+
 # Week 4 concepts - Snowpark and where Python actually runs
+
+## TL;DR / Bottom Line
+
+A Snowpark DataFrame holds no rows - it is a description of a query that grows as you chain methods. Nothing happens until you ask for a result. Snowpark compiles to Snowflake SQL, so everything from Weeks 1-3 and 6 (pruning, warehouse size) applies unchanged. Bring the code to the data: UDFs and stored procedures run inside Snowflake, never download data to your laptop to compute on it.
 
 ## Mental model 1: a Snowpark DataFrame is a recipe, not a bowl of data
 
-A pandas DataFrame holds rows in your laptop's memory. A Snowpark DataFrame holds no rows at all. It is a description of a query that grows as you chain methods. Nothing happens until you ask for a result.
+A pandas DataFrame holds rows in your laptop's memory. A Snowpark DataFrame holds no rows at all. It is a description of a query that grows as you chain methods.
 
 ```
  orders = session.table("ORDERS")              recipe: SELECT * FROM ORDERS
@@ -29,7 +43,7 @@ A pandas DataFrame holds rows in your laptop's memory. A Snowpark DataFrame hold
 What this predicts:
 
 - A 10-billion-row table is fine to "load" into a Snowpark DataFrame. You loaded a recipe.
-- Performance is SQL performance. Everything from Weeks 1-3 and 6 (pruning, warehouse size) applies unchanged.
+- Performance is SQL performance. Everything from Weeks 1-3 and 6 applies unchanged.
 - `df.queries` or `df.explain()` shows the SQL. If you can read it, you can debug it.
 - Each action re-runs the recipe. Calling `count()` then `show()` runs two queries.
 

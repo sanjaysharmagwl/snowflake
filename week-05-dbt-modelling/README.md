@@ -1,14 +1,22 @@
+---
+title: Week 5 lab - dbt, modelling and orchestration
+status: final
+audience: learner starting Week 5 of the Snowflake lab
+decision_needed: no
+tl;dr: Implement SCD Type 2 by hand once, then build a dbt project over TPC-H (sources, staging views, dimension, incremental fact, data tests, snapshot) and drive it plus a post-build check from one Python script.
+date: 2026-12-15
+related: CONCEPTS.md, ../ROADMAP.md#week-5-dbt-modelling-and-orchestration, ../PROGRESS.md#week-5-dbt-modelling-and-orchestration
+---
+
 # Week 5 - dbt, modelling and orchestration
 
-Read [CONCEPTS.md](CONCEPTS.md) first for the mental models behind this lab.
+## TL;DR / Bottom Line
+
+Implement SCD Type 2 by hand once, so you know what dbt snapshots automate. Build a dbt project over TPC-H: sources, staging views, a dimension, an incremental fact, data tests, a snapshot. Drive dbt and a post-build check from one Python script.
+
+Read `CONCEPTS.md` first for the mental models behind this lab.
 
 **Prerequisites:** `RAW.CUSTOMERS` exists (Week 2); venv, key pair and `.env` set up as in the root README.
-
-## Objectives
-
-- Implement SCD Type 2 by hand once, so you know what dbt snapshots automate.
-- Build a dbt project over TPC-H: sources, staging views, a dimension, an incremental fact, data tests, a snapshot.
-- Drive dbt and a post-build check from one Python script.
 
 ## Version note
 

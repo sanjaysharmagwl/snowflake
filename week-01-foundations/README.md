@@ -1,15 +1,29 @@
+---
+title: Week 1 lab - Snowflake foundations and architecture
+status: final
+audience: learner starting Week 1 of the Snowflake lab
+decision_needed: no
+tl;dr: Set session context, create and control a warehouse, create objects and grant access, then get fluent with core SQL on TPC-H sample data.
+date: 2026-12-15
+related: CONCEPTS.md, ../ROADMAP.md#week-1-foundations-and-architecture, ../PROGRESS.md#week-1-foundations-and-architecture
+---
+
 # Week 1 - Foundations and architecture
 
-Read [CONCEPTS.md](CONCEPTS.md) first for the mental models behind this lab.
+## TL;DR / Bottom Line
+
+Set and inspect session context (role, warehouse, database, schema). Create and control a warehouse; see auto-suspend/resume in action. Create objects and grant access to another role. Get fluent with core SQL on the TPC-H sample data: filtering, aggregation, joins, CTEs, subqueries.
+
+Read `CONCEPTS.md` first for the mental models behind this lab.
 
 **Prerequisite:** `setup/00_setup.sql` has been run (see the root README).
 
 ## Objectives
 
-- Set and inspect session context (role, warehouse, database, schema).
+- Set and inspect session context.
 - Create and control a warehouse; see auto-suspend/resume in action.
 - Create objects and grant access to another role.
-- Get fluent with core SQL on the TPC-H sample data: filtering, aggregation, joins, CTEs, subqueries.
+- Get fluent with core SQL on TPC-H: filtering, aggregation, joins, CTEs, subqueries.
 
 ## How to work
 

@@ -1,6 +1,18 @@
+---
+title: Week 1 concepts - how Snowflake is put together
+status: final
+audience: learner reading before the Week 1 lab
+decision_needed: no
+tl;dr: Snowflake separates storage (one copy of your data in object storage) from compute (virtual warehouses you rent by the second) and cloud services (the front desk handling security, optimisation and metadata).
+date: 2026-12-15
+related: ../README.md#one-time-setup, ../ROADMAP.md#week-1-foundations-and-architecture, ../PROGRESS.md#week-1-foundations-and-architecture
+---
+
 # Week 1 concepts - how Snowflake is put together
 
-Read this before the lab. The aim is a picture in your head that lets you predict what Snowflake will do, not a list of features.
+## TL;DR / Bottom Line
+
+Read this before the lab. The aim is a picture in your head that lets you predict what Snowflake will do, not a list of features. Storage holds one immutable copy of your data; compute warehouses fetch it independently; cloud services handles security, optimisation and metadata.
 
 ## Mental model 1: a library, reading rooms and a front desk
 

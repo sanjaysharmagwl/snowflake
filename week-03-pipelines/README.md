@@ -1,16 +1,22 @@
+---
+title: Week 3 lab - pipelines inside Snowflake
+status: final
+audience: learner starting Week 3 of the Snowflake lab
+decision_needed: no
+tl;dr: Build a change-data-capture pipeline: stream from RAW.ORDERS into STAGING.ORDERS_CLEAN via a scheduled task, then CURATED.DAILY_REVENUE; rebuild the same pipeline with Dynamic Tables and compare; write a SQL UDF, a Python UDF and a stored procedure.
+date: 2026-12-15
+related: CONCEPTS.md, ../ROADMAP.md#week-3-pipelines-inside-snowflake, ../PROGRESS.md#week-3-pipelines-inside-snowflake
+---
+
 # Week 3 - Pipelines inside Snowflake
 
-Read [CONCEPTS.md](CONCEPTS.md) first for the mental models behind this lab.
+## TL;DR / Bottom Line
+
+Capture new rows in `RAW.ORDERS` with a stream. Merge them into a clean, de-duplicated `STAGING.ORDERS_CLEAN` with a scheduled task. Chain a second task that rebuilds `CURATED.DAILY_REVENUE`. Rebuild the same pipeline with two Dynamic Tables and compare the two approaches. Write a SQL UDF, a Python UDF and a Snowflake Scripting stored procedure.
+
+Read `CONCEPTS.md` first for the mental models behind this lab.
 
 **Prerequisite:** Week 2 sections 3-6 are done (`RAW.ORDERS`, `RAW.CUSTOMERS`, `RAW.LAB_STAGE` with the `orders_batch2/` folder, and the `CSV_FF` file format exist).
-
-## Objectives
-
-- Capture new rows in `RAW.ORDERS` with a stream.
-- Merge them into a clean, de-duplicated `STAGING.ORDERS_CLEAN` with a scheduled task.
-- Chain a second task that rebuilds `CURATED.DAILY_REVENUE`.
-- Rebuild the same pipeline with two Dynamic Tables and compare the two approaches.
-- Write a SQL UDF, a Python UDF and a Snowflake Scripting stored procedure.
 
 ## The pipeline
 

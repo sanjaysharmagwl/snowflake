@@ -1,16 +1,22 @@
+---
+title: Week 4 lab - Snowpark and Python
+status: final
+audience: learner starting Week 4 of the Snowflake lab
+decision_needed: no
+tl;dr: Open a Snowpark session from a named connection (no credentials in code), rebuild Week 3 SQL with the DataFrame API, register a Python UDF and a permanent Python stored procedure, round-trip through pandas, and schedule the procedure with a task.
+date: 2026-12-15
+related: CONCEPTS.md, ../ROADMAP.md#week-4-snowpark-and-python, ../PROGRESS.md#week-4-snowpark-and-python
+---
+
 # Week 4 - Snowpark and Python
 
-Read [CONCEPTS.md](CONCEPTS.md) first for the mental models behind this lab.
+## TL;DR / Bottom Line
+
+Open a Snowpark session from a named connection - no credentials in code. Rebuild last week's SQL transformations with the DataFrame API and inspect the SQL it generates. Register a Python UDF and a permanent Python stored procedure. Round-trip data through pandas. Schedule the stored procedure with a task.
+
+Read `CONCEPTS.md` first for the mental models behind this lab.
 
 **Prerequisites:** Week 3 done (`RAW.ORDERS`, `RAW.CUSTOMERS` exist); local venv, key pair, `~/.snowflake/connections.toml` and `.env` set up as in the root README.
-
-## Objectives
-
-- Open a Snowpark session from a named connection - no credentials in code.
-- Rebuild last week's SQL transformations with the DataFrame API and inspect the SQL it generates.
-- Register a Python UDF and a permanent Python stored procedure.
-- Round-trip data through pandas.
-- Schedule the stored procedure with a task.
 
 ## How to work
 

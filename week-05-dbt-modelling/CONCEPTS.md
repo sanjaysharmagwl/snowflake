@@ -1,4 +1,18 @@
+---
+title: Week 5 concepts - modelling, dbt and orchestration
+status: final
+audience: learner reading before the Week 5 lab
+decision_needed: no
+tl;dr: Facts are events, dimensions are nouns; decide each table's grain first. Layer sources → staging → marts. SCD Type 2 keeps history as versions; Type 1 overwrites it. dbt compiles SELECT statements into a dependency graph your warehouse runs; materialisation (view/table/incremental/ephemeral) changes storage, not the SELECT. dbt answers what to build; an orchestrator answers when to run.
+date: 2026-12-15
+related: ../ROADMAP.md#week-5-dbt-modelling-and-orchestration, ../PROGRESS.md#week-5-dbt-modelling-and-orchestration
+---
+
 # Week 5 concepts - modelling, dbt and orchestration
+
+## TL;DR / Bottom Line
+
+Facts record events; dimensions describe the nouns events happen to. Decide each table's grain (what one row means) first - mixed grain is the most common cause of double-counted numbers. Layer sources → staging → marts. SCD Type 2 keeps history by adding versioned rows; Type 1 overwrites it. dbt compiles your SELECT statements into a dependency graph executed by your Snowflake warehouse. dbt answers what to build and in what order; an orchestrator answers when to run and what to do on failure.
 
 ## Mental model 1: facts are events, dimensions are the things events happen to
 
@@ -24,7 +38,7 @@
 
 Almost every business question becomes: **aggregate a fact, grouped and filtered by dimension attributes.** "Revenue (fact) by country (dimension) for 2026 (dimension)."
 
-**Grain** is the one-sentence answer to "what does one row mean?" (`fct_orders`: one row per order). Decide it first. Mixed grain in one table is the most common cause of double-counted numbers.
+**Grain** is the one-sentence answer to "what does one row mean?" (`fct_orders`: one row per order). Decide it first.
 
 ## Mental model 2: layers, each with one job
 

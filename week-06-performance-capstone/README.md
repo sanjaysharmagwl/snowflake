@@ -1,17 +1,22 @@
+---
+title: Week 6 lab - performance, cost, governance and capstone
+status: final
+audience: learner starting Week 6 of the Snowflake lab
+decision_needed: no
+tl;dr: Read Query Profiles, measure pruning and caches, try materialised views and search optimisation, answer cost questions from ACCOUNT_USAGE, apply masking and row access policies, then build and defend the capstone pipeline.
+date: 2026-12-15
+related: CONCEPTS.md, CAPSTONE.md, ../ROADMAP.md#week-6-performance-cost-governance-capstone, ../PROGRESS.md#week-6-performance-cost-governance-and-capstone
+---
+
 # Week 6 - Performance, cost, governance and capstone
 
-Read [CONCEPTS.md](CONCEPTS.md) first for the mental models behind this lab.
+## TL;DR / Bottom Line
+
+See partition pruning in the Query Profile and measure it. Tell the three caches apart. Try a materialised view and search optimisation, and judge whether they pay off. Answer cost questions from `SNOWFLAKE.ACCOUNT_USAGE`. Apply masking and row access policies and expose data through a secure view. Build and defend the capstone ([CAPSTONE.md](CAPSTONE.md)).
+
+Read `CONCEPTS.md` first for the mental models behind this lab.
 
 **Prerequisites:** Weeks 2-5 done. Trial account on **Enterprise** edition for sections 3 and 5 (materialised views, search optimisation, masking and row access policies).
-
-## Objectives
-
-- See partition pruning in the Query Profile and measure it.
-- Tell the three caches apart.
-- Try a materialised view and search optimisation, and judge whether they pay off.
-- Answer cost questions from `SNOWFLAKE.ACCOUNT_USAGE`.
-- Apply masking and row access policies and expose data through a secure view.
-- Build and defend the capstone ([CAPSTONE.md](CAPSTONE.md)).
 
 ## How to work
 

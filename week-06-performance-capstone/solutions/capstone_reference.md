@@ -1,4 +1,16 @@
+---
+title: Capstone - reference design and review checklist
+status: final
+audience: learner comparing their capstone build
+decision_needed: no
+tl;dr: One sound capstone design, not the only one: dynamic tables for the clean layer, COPY with ON_ERROR=CONTINUE plus metadata columns, append-only raw, dbt snapshot on customers, incremental fct_orders merging on order_key with updated_at filter, policies on the base table, X-Small throughout, daily lags. Compare after you build yours.
+date: 2026-12-15
+related: CAPSTONE.md
+---
+
 # Capstone - reference design and review checklist
+
+## TL;DR / Bottom Line
 
 One sound design, not the only one. Compare after you have built yours.
 

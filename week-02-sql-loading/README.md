@@ -1,15 +1,20 @@
+---
+title: Week 2 lab - SQL depth and data loading
+status: final
+audience: learner starting Week 2 of the Snowflake lab
+decision_needed: no
+tl;dr: Window functions, QUALIFY, PIVOT; load CSV/JSON via COPY INTO with error handling; query JSON with FLATTEN; upsert with MERGE; Time Travel, UNDROP and cloning.
+date: 2026-12-15
+related: CONCEPTS.md, ../ROADMAP.md#week-2-sql-depth-and-data-loading, ../PROGRESS.md#week-2-sql-depth-and-data-loading
+---
+
 # Week 2 - SQL depth and data loading
 
-Read [CONCEPTS.md](CONCEPTS.md) first for the mental models behind this lab.
+## TL;DR / Bottom Line
 
-## Objectives
+Window functions, QUALIFY and PIVOT on TPC-H. Load local CSV and JSON files through an internal stage with COPY INTO. Handle bad rows and inspect load history. Query nested JSON with path notation and LATERAL FLATTEN. Upsert with MERGE. Use Time Travel, UNDROP and zero-copy cloning.
 
-- Window functions, QUALIFY and PIVOT on TPC-H.
-- Load local CSV and JSON files through an internal stage with COPY INTO.
-- Handle bad rows and inspect load history.
-- Query nested JSON with path notation and LATERAL FLATTEN.
-- Upsert with MERGE.
-- Use Time Travel, UNDROP and zero-copy cloning.
+Read `CONCEPTS.md` first for the mental models behind this lab.
 
 ## Before section 3: upload the sample files
 

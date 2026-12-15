@@ -1,8 +1,19 @@
+---
+title: Progress tracker for the Snowflake 6-week lab
+status: final
+audience: learner
+decision_needed: no
+tl;dr: Tick each item as you finish it; "Lab" items map to the numbered sections in each week's exercises file.
+date: 2026-12-15
+related: README.md, ROADMAP.md, week-0N-*/README.md
+---
+
 # Progress tracker
 
 Tick items as you finish them. "Lab" items map to the numbered sections in each week's `exercises` file.
 
 ## Setup
+
 - [ ] Trial account created (Enterprise edition) - start date: ________
 - [ ] `setup/00_setup.sql` run; smoke test returns one row
 - [ ] Local venv created, `requirements.txt` installed
@@ -11,6 +22,7 @@ Tick items as you finish them. "Lab" items map to the numbered sections in each 
 - [ ] `.env` created from `.env.example`
 
 ## Week 1 - Foundations and architecture
+
 - [ ] Concept guide read (`CONCEPTS.md`); "Check your model" questions answered
 - [ ] Architecture: storage, compute, cloud services
 - [ ] Micro-partitions
@@ -26,6 +38,7 @@ Tick items as you finish them. "Lab" items map to the numbered sections in each 
 - [ ] Self-check in ROADMAP.md passed
 
 ## Week 2 - SQL depth and data loading
+
 - [ ] Concept guide read (`CONCEPTS.md`); "Check your model" questions answered
 - [ ] Window functions and QUALIFY
 - [ ] PIVOT
@@ -44,6 +57,7 @@ Tick items as you finish them. "Lab" items map to the numbered sections in each 
 - [ ] Self-check in ROADMAP.md passed
 
 ## Week 3 - Pipelines inside Snowflake
+
 - [ ] Concept guide read (`CONCEPTS.md`); "Check your model" questions answered
 - [ ] Snowpipe concepts
 - [ ] Streams
@@ -60,6 +74,7 @@ Tick items as you finish them. "Lab" items map to the numbered sections in each 
 - [ ] Self-check in ROADMAP.md passed
 
 ## Week 4 - Snowpark and Python
+
 - [ ] Concept guide read (`CONCEPTS.md`); "Check your model" questions answered
 - [ ] Sessions and key-pair auth
 - [ ] DataFrame API and lazy evaluation
@@ -77,6 +92,7 @@ Tick items as you finish them. "Lab" items map to the numbered sections in each 
 - [ ] Self-check in ROADMAP.md passed
 
 ## Week 5 - dbt, modelling and orchestration
+
 - [ ] Concept guide read (`CONCEPTS.md`); "Check your model" questions answered
 - [ ] Star schema, grain, layering
 - [ ] SCD Type 2
@@ -93,6 +109,7 @@ Tick items as you finish them. "Lab" items map to the numbered sections in each 
 - [ ] Self-check in ROADMAP.md passed
 
 ## Week 6 - Performance, cost, governance and capstone
+
 - [ ] Concept guide read (`CONCEPTS.md`); "Check your model" questions answered
 - [ ] Query Profile and pruning
 - [ ] Clustering, search optimisation, materialised views
@@ -112,5 +129,6 @@ Tick items as you finish them. "Lab" items map to the numbered sections in each 
 - [ ] Self-check in ROADMAP.md passed
 
 ## Wrap-up
+
 - [ ] All tasks and dynamic tables suspended or dropped
 - [ ] `setup/teardown.sql` run (when completely finished)

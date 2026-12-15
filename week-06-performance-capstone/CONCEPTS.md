@@ -1,8 +1,22 @@
+---
+title: Week 6 concepts - performance, cost and governance
+status: final
+audience: learner reading before the Week 6 lab
+decision_needed: no
+tl;dr: Snowflake has no indexes; speed comes from reading few micro-partitions and few columns. Queries skip work via result cache → metadata → pruning → warehouse cache → scan. Three paid shortcuts (clustering key, search optimisation, materialised view) each fit a different query shape and cost serverless upkeep. Governance = row access policies + masking policies + secure views, attached to the table so every access path is covered.
+date: 2026-12-15
+related: ../ROADMAP.md#week-6-performance-cost-governance-capstone, ../PROGRESS.md#week-6-performance-cost-governance-and-capstone
+---
+
 # Week 6 concepts - performance, cost and governance
+
+## TL;DR / Bottom Line
+
+Snowflake has no indexes. A query is fast when it reads few micro-partitions and few columns, because each micro-partition carries min/max labels per column that enable pruning. A query passes several chances to avoid work: result cache → metadata → pruning → warehouse cache → scan. Three paid shortcuts exist, each for a different question shape: clustering key (ranges on big tables), search optimisation (point lookups), materialised view (repeated aggregations). Each is maintained by serverless compute you pay for whether or not anyone queries, so each is worth it only when query savings exceed upkeep. Governance sits between the table and the person: row access policies filter rows, masking policies alter values, secure views hide definitions.
 
 ## Mental model 1: the fastest work is the work you skip
 
-Snowflake has no indexes. A query is fast when it reads few micro-partitions and few columns. Recall from Week 1 that each micro-partition carries a min/max label per column. Whether those labels help depends entirely on how the data is laid out.
+Recall from Week 1 that each micro-partition carries a min/max label per column. Whether those labels help depends entirely on how the data is laid out.
 
 ```
  Filter: WHERE order_date = 'Mar 15'
@@ -15,9 +29,7 @@ Snowflake has no indexes. A query is fast when it reads few micro-partitions and
  1 of 4 partitions scanned                    4 of 4 partitions scanned
 ```
 
-Same rows, same query, same answer; one layout does a quarter of the work. Narrow, non-overlapping ranges prune well. Wide, overlapping ranges do not. That is all "clustering" means.
-
-Data usually arrives in time order, so tables are often naturally well clustered on a date column, and poorly clustered on everything else.
+Same rows, same query, same answer; one layout does a quarter of the work. Narrow, non-overlapping ranges prune well. Wide, overlapping ranges do not. That is all "clustering" means. Data usually arrives in time order, so tables are often naturally well clustered on a date column, and poorly clustered on everything else.
 
 ## Mental model 2: a query passes several chances to avoid work
 

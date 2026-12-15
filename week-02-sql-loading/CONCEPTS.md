@@ -1,4 +1,18 @@
+---
+title: Week 2 concepts - SQL depth, loading, and table history
+status: final
+audience: learner reading before the Week 2 lab
+decision_needed: no
+tl;dr: SQL runs in a different order than written (QUALIFY after window functions); GROUP BY collapses rows while windows annotate them; loading is files → stage → table via COPY INTO; VARIANT holds JSON in a cell; immutable micro-partitions make Time Travel and cheap clones possible; MERGE is idempotent upsert.
+date: 2026-12-15
+related: ../README.md#one-time-setup, ../ROADMAP.md#week-2-sql-depth-and-data-loading, ../PROGRESS.md#week-2-sql-depth-and-data-loading
+---
+
 # Week 2 concepts - SQL depth, loading, and table history
+
+## TL;DR / Bottom Line
+
+SQL runs in a different order than it is written - know it or `WHERE` will reject your aggregates and window functions. GROUP BY collapses rows; a window function annotates them. Loading is a three-stop journey: files → stage → table via COPY INTO. One column can hold a whole JSON document (VARIANT) navigated with path notation and FLATTEN. Because micro-partitions are immutable, Time Travel, UNDROP and zero-copy clones are cheap. MERGE is upsert with rules - add a "newer than" guard to make it idempotent.
 
 ## Mental model 1: SQL runs in a different order than it is written
 

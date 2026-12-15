@@ -1,8 +1,18 @@
+---
+title: Week 3 concepts - pipelines inside Snowflake
+status: final
+audience: learner reading before the Week 3 lab
+decision_needed: no
+tl;dr: Three things every pipeline needs: get data in (Snowpipe/COPY), know what changed (stream), and do something on a schedule (task). Dynamic Tables do 2+3 declaratively; streams+tasks do it imperatively. Snowpipe is COPY triggered by file arrival. UDFs answer; procedures act.
+date: 2026-12-15
+related: ../ROADMAP.md#week-3-pipelines-inside-snowflake, ../PROGRESS.md#week-3-pipelines-inside-snowflake
+---
+
 # Week 3 concepts - pipelines inside Snowflake
 
-## The problem every pipeline solves
+## TL;DR / Bottom Line
 
-New data keeps arriving. You want downstream tables to reflect it without recomputing everything, and without doing it by hand. That needs three things:
+Every pipeline needs three things: get data in, know what changed, and do something on a schedule.
 
 ```
  1. GET IT IN          2. KNOW WHAT CHANGED        3. DO SOMETHING, ON A SCHEDULE
@@ -11,6 +21,8 @@ New data keeps arriving. You want downstream tables to reflect it without recomp
                          or let Snowflake do 2 + 3 for you:
                                  Dynamic Table
 ```
+
+Read this before the lab.
 
 ## Mental model 1: a stream is a bookmark, not a copy
 
